@@ -1,0 +1,12 @@
+# Environment secrets
+.env
+.env.*
+backend/.env
+
+# GitHub private keys
+*.pem
+
+# Python
+venv/
+__pycache__/
+*.pyc
