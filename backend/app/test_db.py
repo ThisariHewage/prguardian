@@ -1,13 +1,31 @@
 
-from sqlalchemy import text
-from app.database.connection import engine
+from app.database.connection import engine, Base
+
+# Import all models so SQLAlchemy registers them
+from app.models import (
+    User,
+    Repository,
+    PullRequest,
+    ReviewSession,
+    AgentExecution,
+    Finding,
+    Feedback,
+)
 
 try:
+    print("Connecting to PostgreSQL...")
+
     with engine.connect() as connection:
-        result = connection.execute(text("SELECT version()"))
         print("PostgreSQL connection successful!")
-        print(result.fetchone()[0])
+
+    print("\nRegistered SQLAlchemy models:")
+
+    for table_name in Base.metadata.tables:
+        print(f" - {table_name}")
+
+    print("\nTotal models:", len(Base.metadata.tables))
 
 except Exception as error:
-    print("Database connection failed!")
+    print("Verification failed!")
     print(error)
+
